@@ -243,7 +243,15 @@ PPCRecFunction_t* PPCRecompiler_recompileFunction(PPCFunctionBoundaryTracker::PP
 		return nullptr;
 	}
 #elif defined(__aarch64__)
-	bool aarch64GenerationSuccess = PPCRecompiler_generateAArch64Code(ppcRecFunc, &ppcImlGenContext);
+	bool aarch64GenerationSuccess = false;
+try
+{
+	aarch64GenerationSuccess = PPCRecompiler_generateAArch64Code(ppcRecFunc, &ppcImlGenContext);
+}
+catch (const std::exception& e)
+{
+	cemuLog_log(LogType::Force, "Recompiler: failed at {:08x}: {}", ppcRecFunc->ppcAddress, e.what());
+}
 	if (aarch64GenerationSuccess == false)
 	{
 		return nullptr;
