@@ -1242,7 +1242,10 @@ bool AArch64GenContext_t::fpr_store(IMLInstruction* imlInstruction, bool indexed
 			ubfx(TEMP_GPR1.XReg, TEMP_GPR2.XReg, 52, 11);
 			sub(TEMP_GPR1.WReg, TEMP_GPR1.WReg, 874);
 			cmp(TEMP_GPR1.WReg, 23);
-			blo(denormal);
+			Label notDenormal;
+            bhs(notDenormal);
+            b(denormal);
+            L(notDenormal);
 			lsr(TEMP_GPR1.XReg, TEMP_GPR2.XReg, 62);
 			ubfx(TEMP_GPR2.XReg, TEMP_GPR2.XReg, 29, 30);
 			orr(TEMP_GPR2.WReg, TEMP_GPR2.WReg, TEMP_GPR1.WReg, ShMod::LSL, 30);
